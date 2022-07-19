@@ -4,7 +4,7 @@ To implement the system team's database and other designs, having an operating s
 
 After investigating several real-time operating systems that could work on embedded chips, I found RT-thread nano to be the most suitable one because it supports the RISC-V structure and it only requires 1.2K RAM and 4k ROM. RT-thread nano is also easy to port and use.
 
-![](https://github.com/wu1492/vip/tree/main/picture/nano-arc.png)
+![](https://github.com/wu1492/vip/blob/main/picture/nano-arc.png)
 
 ## Implementation
 ### RT-Thread compilation
@@ -50,7 +50,7 @@ These files are modified based on the picosoc in [this](https://github.gatech.ed
 
 For better understanding, I created this diagram which shows the basic architecture of the updated SoC (control signals are omitted for simplicity):
 
-![](https://github.com/wu1492/vip/tree/main/picture/soc.png)
+![](https://github.com/wu1492/vip/blob/main/picture/soc.png)
 
     pico_rom: instruction memory, initialized with rt-thread.coe file
 
@@ -68,13 +68,13 @@ There's also a logic analyzer module that I created for debugging.
 Here are several block memory modules for ROM and RAM
 ##### blk_mem_gen_1
 This is used in soc_mem.v
-![](https://github.com/wu1492/vip/tree/main/picture/ram_1.png)
-![](https://github.com/wu1492/vip/tree/main/picture/ram_2.png)
+![](https://github.com/wu1492/vip/blob/main/picture/ram_1.png)
+![](https://github.com/wu1492/vip/blob/main/picture/ram_2.png)
 ##### blk_mem_gen_2
 This is used in rom.v
-![](https://github.com/wu1492/vip/tree/main/picture/rom_1.png)
-![](https://github.com/wu1492/vip/tree/main/picture/rom_2.png)
-![](https://github.com/wu1492/vip/tree/main/picture/rom_3.png)
+![](https://github.com/wu1492/vip/blob/main/picture/rom_1.png)
+![](https://github.com/wu1492/vip/blob/main/picture/rom_2.png)
+![](https://github.com/wu1492/vip/blob/main/picture/rom_3.png)
 
 #### Create PLL Module
 A PLL, or clock wizard, module is required to generate a suitable clock frequency for the UART, SPI, and CPU core.
@@ -90,28 +90,28 @@ I modified this file from the original picoSoC [testbench](https://github.gatech
 
 I didn't use the SPI flash for simplicity. The correct "\|/ -RT- Thread" output should be seen on iomem_wdata. A corresponding serial output should also be identified on the ser_tx.
 Here's my simulation result:
-![](https://github.com/wu1492/vip/tree/main/picture/soc_tb.png)
+![](https://github.com/wu1492/vip/blob/main/picture/soc_tb.png)
 
 ### Create BitStream and test with the logic analyzer
 After synthesis, implementation, and bitstream generation with the [configuration file](https://github.gatech.edu/ConfigurableComputing/picorv32/blob/swu390/rtos/rt-thread/PYNQ-Z1_C.xdc), I uploaded this SoC to the PYNQ-Z1 board and tested with logic analyzer.
 Here's the result:
-![](https://github.com/wu1492/vip/tree/main/picture/ser_tx.png)
+![](https://github.com/wu1492/vip/blob/main/picture/ser_tx.png)
 As multiple 1-to-0 changes are detected on the ser_tx wire, data is coming out from the SoC, meaning it's working.
 
 ### Setup Serial to USB Circuit
 As RS232 is no longer supported by the latest computers, I created the circuit below using [USB to TTL converter board](https://www.amazon.com/FT232RL-Serial-Converter-Adapter-Arduino/dp/B07XF2SLQ1/ref=sr_1_3?%20crid=1QS0HAJLAUNCG&keywords=3.3V+5V+FT232RL+USB+to+TTL&qid=1650425021&s=electronics&sprefix=3.3v+5v+ft232rl+usb+to+ttl%2Celectronics%2C50&sr=1-3) to convert the UART signal into USB format. In this way, my computer could receive and decode the serial signal sent from the SoC.
-![](https://github.com/wu1492/vip/tree/main/picture/uart.png)
-![](https://github.com/wu1492/vip/tree/main/picture/circuit.jpg)
+![](https://github.com/wu1492/vip/blob/main/picture/uart.png)
+![](https://github.com/wu1492/vip/blob/main/picture/circuit.jpg)
 
 ### Setup Terminal on Personal Computer
 I used [PuTTY](https://www.putty.org/) to receive and decode the serial signal. It can also help us send data to the SoC through ser_rx.
 It's very easy to use. I just need to set the correct serial line name (check device manager for Windows) and baud rate (115200).
-![](https://github.com/wu1492/vip/tree/main/picture/putty_config.png)
+![](https://github.com/wu1492/vip/blob/main/picture/putty_config.png)
 
 ### Result
 After setting up the serial circuit and terminal, I successfully made the rt-thread and modified SoC work. Demo is a demo program that can be found at here: [main.c](https://github.gatech.edu/ConfigurableComputing/picorv32/blob/swu390/rtos/rt-thread/rtthread-nano/rt-thread/bsp/picorv32_blink/applications/main.c).
 
-![](https://github.com/wu1492/vip/tree/main/picture/result.png)
+![](https://github.com/wu1492/vip/blob/main/picture/result.png)
 
 ## Benefit of RTOS
 ### Platform to combine the design of the system team and hardware team with our processor
